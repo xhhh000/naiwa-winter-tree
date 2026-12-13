@@ -1,0 +1,19 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node（如本地起服务）
+node_modules/
+npm-debug.log*
+
+# 可选：本地手势模型缓存（如需入库请移除此行）
+# vendor/mediapipe/
+
+# 旧版源码存档（主项目以根目录新版为准，不纳入版本控制）
+mochi-tree/
+
+# 运行时生成
+*.log

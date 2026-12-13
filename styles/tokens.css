@@ -1,0 +1,133 @@
+/* ============================================================================
+ * 奶家冬日空间软体树（MochiFamily 3D Soft-Body Tree）基础设计令牌
+ * 独立学生创意作品样式系统：暖纸墨色层级、等宽数字与按压键程按钮
+ * ============================================================================ */
+
+:root {
+  /* 一、核心色彩体系 */
+  --mf-paper: #F1EDE4;
+  --mf-paper-deep: #E6E0D2;
+  --mf-paper-card: #FAF7F0;
+  --mf-ink: #141414;
+  --mf-ink-2: #242424;
+  --mf-ink-muted: #59554D;
+  --mf-ink-soft: #757067;
+
+  /* 二、冬日剧场强调色 */
+  --mf-navy: #1E446E;
+  --mf-gold: #C99A2E;
+  --mf-red: #E8431F;
+  --mf-steel: #80A9CA;
+  --mf-gold-bright: #E2B23E;
+
+  /* 三、排印字库 */
+  --mf-font-display: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", sans-serif;
+  --mf-font-body: "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mf-font-serif-it: "Iowan Old Style", "Baskerville", "Georgia", "Times New Roman", serif;
+  --mf-font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* 四、网格与硬边界阴影 */
+  --mf-border-w: 2px;
+  --mf-hairline-w: 1.5px;
+  --mf-radius: 0px;
+  --mf-shadow-hard: 6px 6px 0 var(--mf-ink);
+  --mf-shadow-sm: 4px 4px 0 var(--mf-ink);
+  --mf-shadow-navy: 6px 6px 0 var(--mf-navy);
+  --mf-shadow-red: 6px 6px 0 var(--mf-red);
+
+  /* 五、动效曲线 */
+  --mf-ease-crisp: cubic-bezier(.22, 1, .36, 1);
+}
+
+.mf-tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.mf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  padding: 9px 16px;
+  border: var(--mf-border-w) solid var(--mf-ink);
+  border-radius: var(--mf-radius);
+  background: var(--mf-paper);
+  color: var(--mf-ink);
+  font: 700 13px/1.2 var(--mf-font-display);
+  letter-spacing: .04em;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: var(--mf-shadow-sm);
+}
+
+.mf-btn-primary {
+  background: var(--mf-ink);
+  color: var(--mf-paper);
+}
+
+.mf-btn-accent {
+  background: var(--mf-red);
+  color: var(--mf-paper);
+}
+
+.mf-btn-navy {
+  background: var(--mf-navy);
+  color: var(--mf-paper);
+}
+
+.mf-btn:focus-visible {
+  outline: 3px solid var(--mf-navy);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mf-btn {
+    transition: transform .16s var(--mf-ease-crisp), box-shadow .16s var(--mf-ease-crisp), background-color .16s ease, color .16s ease;
+  }
+  .mf-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--mf-ink);
+  }
+  .mf-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--mf-ink);
+  }
+}
+
+.mf-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1.5px solid var(--mf-ink);
+  font: 600 11px/1.4 var(--mf-font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  background: var(--mf-paper);
+  color: var(--mf-ink);
+}
+
+.mf-tag-ink {
+  background: var(--mf-ink);
+  color: var(--mf-paper);
+}
+
+.mf-tag-navy {
+  background: var(--mf-navy);
+  color: var(--mf-paper);
+  border-color: var(--mf-navy);
+}
+
+.mf-tag-red {
+  background: var(--mf-red);
+  color: var(--mf-paper);
+  border-color: var(--mf-ink);
+}
+
+@media (forced-colors: active) {
+  .mf-btn,
+  .mf-tag {
+    box-shadow: none;
+    border: 2px solid ButtonText;
+  }
+}
